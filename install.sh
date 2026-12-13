@@ -14,7 +14,21 @@ if [[ ${EUID:-$(id -u)} -ne 0 ]]; then
   exit 1
 fi
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd 2>/dev/null || pwd)"
+if [[ -f "$SCRIPT_DIR/bot.py" && -f "$SCRIPT_DIR/requirements.txt" ]]; then
+  ROOT_DIR="$SCRIPT_DIR"
+else
+  REPO_URL="https://github.com/froggylive/zenxcloud-bot.git"
+  ROOT_DIR="/opt/zenxcloud-bot"
+  echo "[+] Cloning ZenXCloud to $ROOT_DIR ..."
+  apt-get update -y >/dev/null 2>&1 || true
+  apt-get install -y git >/dev/null 2>&1 || true
+  if [[ -d "$ROOT_DIR/.git" ]]; then
+    git -C "$ROOT_DIR" pull --ff-only || true
+  else
+    git clone "$REPO_URL" "$ROOT_DIR"
+  fi
+fi
 cd "$ROOT_DIR"
 
 echo ""
