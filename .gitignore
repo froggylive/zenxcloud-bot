@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.log
+db_backups/
+__pycache__/
+*.pyc
+venv/
+.venv/
+zenxcloud_logo.gif
+bot_avatar.*
+*.bak
+/tmp/
